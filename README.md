@@ -17,16 +17,12 @@ The only consequence is that this takes this takes (at least on a 4060Ti 16GB) a
 # Three-Step Music Generator
 ## AceStep v1.5 XL SFT BF16 -> YuE2 Cover -> YuE2 Cover
 
-
-
 # Green Nodes - Prompts
 
 ## - **AceStep Lyrics**
  - descriptors can optionally be used in section titles, eg. "[Chorus - harsh vocals, distorted guitar, fast drums]" in this first Ace Step. Keep in mind this may increase the number of tries to get a good output. Otherwise, use the same lyrics as the YuE2 prompt.
 
-Recommended would be to use the same lyrics as YuE2, without the descriptors, and copy and paste, but I left the option open for different prompts per model for lyrics.
-
-## - **YuE2 Lyrics**
+## - **YuE2 Lyrics (both steps)**
  - Use the same lyrics, but without descriptors in the section titles, eg. "[Chorus]".
 
 ## - **Style**
@@ -42,11 +38,11 @@ Recommended would be to use the same lyrics as YuE2, without the descriptors, an
  - **timesignature** - beats per bar
  - **language** - this should match the language of the lyrics
  - **keyscale** - the musical key the song will be in
+ - **temperature** - default value is **1.5**, can be set from 0.9-1.5 for lower-higher variation; higher also makes metal screams more likely when prompted
 
 **Typically leave alone**
  - **generate_audio_codes** - default value is true
- - **cfg_scale** - default value is **5.0**
- - **temperature** - default value is **0.9**
+ - **cfg_scale** - default value is **3.5**
  - **top_p** - default value is **1**
  - **top_k** - default value is **0**
  - **min_p** - default value is **0**
@@ -67,14 +63,20 @@ It will work when at higher values, but generation time increases massively due 
 # Red Nodes - Models & Sampler/Scheduler
 
 ## **Settings to consider tweaking if you are experienced**
- - **cfg** - default is **5**
- - **sampler** - default is **er_sde**
- - **scheduler** - default is **linear_quadratic**
+ - **AceStep cfg** - default is **7.0**
+ - **AceStep sampler/scheduler** - default is **er_sde/linear_quadratic**; can also experiment with switching to **dpm_2/sgm_uniform** for variation on the same seed
+ - **YuE2 steps** - default is 100 for using 1 YuE2 step, 32/64 for using both YuE2 steps
+ - **YuE2 sampler/scheduler** - default is **er_sde/linear_quadratic**; can also experiment with switching to **dpm_2/sgm_uniform** for variation on the same seed (reverse is true for YuE2 step 2 if used)
 
 Euler+Simple can also be used, but I have found this to be more likely to sing the section descriptors
 
-# Yellow Nodes - Intermediary Audio Output
- - Typically bypassed. This can be enabled if you want to generate an audio file to check the composition of the AceStep pass as it generates, or to get a preview before the final result - keep in mind this is typically much lower quality than the final output
+## **Optional - YeE2 2-pass setup**
+- Unbypass the second YuE2 cover node
+- Change the steps for each (I would recommend 32 steps for YuE2 pass 1 and 64 steps for YuE2 pass 2 to start)
+- **Sampler/Scheduler** - I would recommend YuE2 1 **er_sde/linear_quadratic** and YuE2 2**dpm_2/sgm_uniform** but can be switched to experiment 
+
+# Yellow Nodes - Intermediary Audio Outputs
+ - Typically bypassed. These can be enabled if you want to generate an audio file to check the quality of each pass as it generates, or to get a preview before the final result - keep in mind these are typically lower quality than the final output
 
 # TLDR:
 ## Edit Green Nodes with your Lyrics, Style and Title.

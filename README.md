@@ -5,11 +5,11 @@ A 2-Step / 3 Step dual workflow for Music Generation with both AceStep and YuE2
 
 I have done much experimenting with both AceStep and Yue2 models, and found that each had a quality the other lacked. To fix this, i created this workflow.
 
-AceStep provides the initial melody and base track, as it seems to have a more dynamic range when generating
+AceStep provides the initial melody and base track, as it seems to have a more dynamic range when generating, especially the vocal melody, which I always found was the weak spot of AI music generation.
 
-As AceStep tends to have a much more compressed sound, the song then goes through either 1 or 2 YuE2 passes to increase the quality of the final output
+As AceStep tends to have a much more compressed sound, the song then goes through either 1 or 2 YuE2 passes to increase the quality of the final output.
 
-The only consequence is that this takes this takes (at least on a 4060Ti 16GB) about 1.5-2 minutes for every minute of audio in the final output
+The only consequence is that this takes this takes (at least on a 4060Ti 16GB) about 1.5-2 minutes for every minute of audio in the final output.
 
 ## All of the below notes are also included in a text-node in the workflow
 ## There is also a simplified guide in purple for those unsure of what to tweak when starting out
